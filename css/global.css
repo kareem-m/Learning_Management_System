@@ -1,3 +1,15 @@
+:root {
+  --main-color: #FFA600;
+
+  --background: #fff;
+  --text-color: #000;
+}
+
+html.dark {
+  --background: #000;
+  --text-color: #fff;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -9,7 +21,6 @@ html {
 body {
   margin: 0;
   padding: 0;
-  /* font-family: "Bodoni Moda", serif; */
   font-family: "Cairo", sans-serif;
 }
 
@@ -64,12 +75,20 @@ nav {
     }
 
     .book {
-      background-color: #fff;
-      padding: 8px 15px;
-      color: #000;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      .modeButton {
+        cursor: pointer;
+      }
+      a {
+        background-color: #fff;
+        padding: 8px 15px;
+        color: #000;
+      }
     }
-
-    i {
+    
+    #menu {
       display: none;
       font-size: 22px;
       cursor: pointer;
@@ -111,7 +130,7 @@ nav {
 @media (max-width: 992px) {
   nav {
     .container {
-      i {
+      #menu {
         display: block;
       }
 
