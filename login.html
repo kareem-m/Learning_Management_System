@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Alexandria University LMS</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/login.js" defer></script>
+  </head>
+  <body class="login-page">
+    <header class="container login-header">
+      <a class="logo" href="index.html">Alexandria University</a>
+      <a class="text-link" href="index.html">Back to homepage</a>
+    </header>
+
+    <main class="login-layout">
+      <section class="login-panel" aria-labelledby="login-heading">
+        <p class="login-system">Learning Management System</p>
+        <h1 id="login-heading">Sign in</h1>
+        <form id="login-form" aria-describedby="login-note">
+          <label for="role">Role</label>
+          <select id="role">
+            <option>Student</option>
+            <option>Instructor</option>
+          </select>
+
+          <label for="university-id">University ID</label>
+          <input id="university-id" type="text" autocomplete="username" required>
+
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+
+          <button class="button" type="submit">Sign in</button>
+          <p id="login-note" role="status">Preview only. Use sample details to try the form.</p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
