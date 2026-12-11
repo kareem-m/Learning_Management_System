@@ -21,7 +21,7 @@ app.get("/api/courses", handle(async (req, res) => {
 
 app.get("/api/courses/:id", handle(async (req, res) => {
   const course = await Course.findById(req.params.id);
-  if (!course) return res.status(404).json({ error: "Course not found" });
+  if (!course) return res.status(404).json({ message: "Course not found" });
   res.json(course);
 }));
 
@@ -35,13 +35,13 @@ app.put("/api/courses/:id", handle(async (req, res) => {
     new: true,
     runValidators: true,
   });
-  if (!course) return res.status(404).json({ error: "Course not found" });
+  if (!course) return res.status(404).json({ message: "Course not found" });
   res.json(course);
 }));
 
 app.delete("/api/courses/:id", handle(async (req, res) => {
   const course = await Course.findByIdAndDelete(req.params.id);
-  if (!course) return res.status(404).json({ error: "Course not found" });
+  if (!course) return res.status(404).json({ message: "Course not found" });
   await Enrollment.deleteMany({ course: course._id });
   res.json({ message: "Course deleted" });
 }));
@@ -55,19 +55,19 @@ app.post("/api/enrollments", handle(async (req, res) => {
   await enrollment.validate();
 
   const exists = await Course.findById(enrollment.course);
-  if (!exists) return res.status(404).json({ error: "Course not found" });
+  if (!exists) return res.status(404).json({ message: "Course not found" });
 
   await enrollment.save();
   res.status(201).json(enrollment);
 }));
 
 app.use((error, req, res, next) => {
-  if (error.name === "CastError") return res.status(400).json({ error: "Invalid id or value" });
-  if (error.name === "ValidationError") return res.status(400).json({ error: error.message });
-  if (error.code === 11000) return res.status(400).json({ error: "This record already exists" });
-  if (error.type === "entity.parse.failed") return res.status(400).json({ error: "Invalid JSON" });
+  if (error.name === "CastError") return res.status(400).json({ message: "Invalid id or value" });
+  if (error.name === "ValidationError") return res.status(400).json({ message: error.message });
+  if (error.code === 11000) return res.status(400).json({ message: "This record already exists" });
+  if (error.type === "entity.parse.failed") return res.status(400).json({ message: "Invalid JSON" });
   console.error(error);
-  res.status(500).json({ error: "Server error" });
+  res.status(500).json({ message: "Server error" });
 });
 
 const PORT = process.env.PORT || 3000;
