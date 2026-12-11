@@ -42,7 +42,7 @@ function renderCourses() {
   );
 
   grid.innerHTML = shown.map((course) => `
-    <a class="course-card" href="course.html?id=${encodeURIComponent(course._id)}">
+    <a class="course-card" href="course-details.html?id=${encodeURIComponent(course._id)}">
       <img src="${escapeHTML(course.image)}" alt="" width="512" height="341" loading="lazy">
       <div class="course-card-body">
         <p class="course-code">${escapeHTML(course.code)}</p>
