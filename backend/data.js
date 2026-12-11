@@ -1,4 +1,3 @@
-// Starting courses for the database. Run "npm run seed" to load them.
 const courses = [
   {
     title: "Introduction to Programming",
