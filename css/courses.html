@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | Alexandria University LMS</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/courses.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/courses.js" defer></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="container page-header-content">
+        <a class="logo" href="index.html">Alexandria University</a>
+        <nav class="page-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="courses.html" aria-current="page">Courses</a>
+          <a href="login.html">Sign in</a>
+        </nav>
+        <button class="mode-button" type="button" aria-label="Switch to dark mode">
+          <span class="moon" aria-hidden="true">☾</span>
+          <span class="sun" aria-hidden="true">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container courses-page">
+      <section class="courses-intro" aria-labelledby="courses-heading">
+        <h1 id="courses-heading">Courses</h1>
+        <p>Browse the courses offered this semester and open one to see its details.</p>
+      </section>
+
+      <section class="courses-toolbar" aria-label="Filter courses">
+        <label for="course-search">Search
+          <input id="course-search" type="search" placeholder="Course title or code">
+        </label>
+        <label for="course-category">Category
+          <select id="course-category">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <p class="courses-count" id="courses-count" role="status"></p>
+      </section>
+
+      <p class="courses-message" id="courses-message">Loading courses…</p>
+      <div class="course-grid" id="course-grid"></div>
+    </main>
+
+    <footer class="page-footer">
+      <div class="container">
+        <p>Alexandria University · Learning Management System</p>
+      </div>
+    </footer>
+  </body>
+</html>
