@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course | Alexandria University LMS</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/courses.css">
+    <link rel="stylesheet" href="css/course-details.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/course-details.js" defer></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="container page-header-content">
+        <a class="logo" href="index.html">Alexandria University</a>
+        <nav class="page-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="courses.html">Courses</a>
+          <a href="login.html">Sign in</a>
+        </nav>
+        <button class="mode-button" type="button" aria-label="Switch to dark mode">
+          <span class="moon" aria-hidden="true">☾</span>
+          <span class="sun" aria-hidden="true">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container course-page">
+      <a class="text-link back-link" href="courses.html">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All courses
+      </a>
+
+      <p class="courses-message" id="course-message">Loading course…</p>
+
+      <article class="course-detail" id="course-detail" hidden>
+        <div class="course-detail-text">
+          <p class="course-code" id="course-code"></p>
+          <h1 id="course-title"></h1>
+          <p class="course-description" id="course-description"></p>
+          <dl class="course-facts">
+            <div><dt>Instructor</dt><dd id="course-instructor"></dd></div>
+            <div><dt>Category</dt><dd id="course-category"></dd></div>
+            <div><dt>Credit hours</dt><dd id="course-credits"></dd></div>
+          </dl>
+        </div>
+        <img id="course-image" src="" alt="" width="512" height="341">
+      </article>
+
+      <section class="enroll" id="enroll" aria-labelledby="enroll-heading" hidden>
+        <h2 id="enroll-heading">Enroll in this course</h2>
+        <form id="enroll-form" novalidate>
+          <label for="student-name">Full name</label>
+          <input id="student-name" name="studentName" type="text" autocomplete="name" required>
+
+          <label for="student-id">University ID</label>
+          <input id="student-id" name="studentId" type="text" required>
+
+          <label for="student-email">University email</label>
+          <input id="student-email" name="email" type="email" autocomplete="email" required>
+
+          <label for="student-level">Level</label>
+          <select id="student-level" name="level" required>
+            <option value="">Choose your level</option>
+            <option>Level 1</option>
+            <option>Level 2</option>
+            <option>Level 3</option>
+            <option>Level 4</option>
+          </select>
+
+          <button class="button" type="submit">Enroll</button>
+          <p class="enroll-status" id="enroll-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="container">
+        <p>Alexandria University · Learning Management System</p>
+      </div>
+    </footer>
+  </body>
+</html>
