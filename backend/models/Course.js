@@ -14,11 +14,6 @@ const courseSchema = new mongoose.Schema(
       uppercase: true,
       trim: true,
     },
-    category: {
-      type: String,
-      required: [true, "Category is required"],
-      trim: true,
-    },
     instructor: {
       type: String,
       required: [true, "Instructor is required"],
@@ -34,13 +29,8 @@ const courseSchema = new mongoose.Schema(
       type: String,
       default: "",
       trim: true,
-    },
-    image: {
-      type: String,
-      default: "images/lecture-room.webp",
-    },
-  },
-  { timestamps: true }
+    }
+  }
 );
 
 module.exports = mongoose.model("Course", courseSchema);

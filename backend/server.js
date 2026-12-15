@@ -1,7 +1,9 @@
 require("dotenv").config();
-const path = require("path");
+
 const express = require("express");
+const path = require("path");
 const cors = require("cors");
+
 const mongoose = require("mongoose");
 const Course = require("./models/Course");
 const Enrollment = require("./models/Enrollment");
