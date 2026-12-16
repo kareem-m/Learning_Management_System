@@ -75,3 +75,29 @@ if (newsTopics && newsGrid) {
     });
   });
 }
+
+// Featured courses on landing (from API)
+const landingCourses = document.getElementById("landing-courses");
+
+if (landingCourses) {
+  fetch("/api/courses")
+    .then((res) => res.json())
+    .then((courses) => {
+      landingCourses.innerHTML = courses.slice(0, 3).map((course) => `
+        <a href="course-details.html?id=${encodeURIComponent(course._id)}">
+          <span class="resource-icon">
+            <i class="fa-solid fa-book-open"></i>
+          </span>
+          <div>
+            <h3>${course.title}</h3>
+            <p>${course.code} · ${course.instructor} · ${course.credits} credit hours</p>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      `).join("");
+    })
+    .catch(() => {
+      const msg = document.getElementById("landing-courses-message");
+      if (msg) msg.textContent = "Courses could not be loaded.";
+    });
+}

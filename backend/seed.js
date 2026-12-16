@@ -7,6 +7,7 @@ const Student = require("./models/Student");
 const Instructor = require("./models/Instructor");
 const Admin = require("./models/Admin");
 const Course = require("./models/Course");
+const Enrollment = require("./models/Enrollment");
 
 const { admins, students, instructors, courses } = require("./data");
 
@@ -16,6 +17,7 @@ const seed = async () => {
 
     console.log("Connected to MongoDB");
 
+    await Enrollment.deleteMany({});
     await Student.deleteMany({});
     await Instructor.deleteMany({});
     await Admin.deleteMany({});

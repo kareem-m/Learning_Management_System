@@ -28,6 +28,13 @@ const courses = [
   { title: "Artificial Intelligence", code: "AI301", instructor: "Alaa Mahmoud", credits: 4, description: "AI concepts, machine learning and intelligent systems." },
   { title: "Data Structures", code: "CS201", instructor: "Mariam Mostafa", credits: 3, description: "Arrays, linked lists, stacks, queues, trees and graphs." },
   { title: "Cybersecurity Fundamentals", code: "CY201", instructor: "Khaled Ali", credits: 2, description: "Security concepts, threats and protection techniques." },
+  { title: "Operating Systems", code: "CS303", instructor: "Mohamed Ahmed", credits: 3, description: "Processes, threads, memory management, file systems, and basic concurrency." },
+  { title: "Computer Networks", code: "CS304", instructor: "Ahmed Hassan", credits: 3, description: "Network layers, TCP/IP, routing, DNS, and practical networking fundamentals." },
+  { title: "Software Engineering", code: "CS305", instructor: "Nourhan Adel", credits: 3, description: "Requirements, design, testing, version control, and working in software teams." },
+  { title: "Machine Learning", code: "AI302", instructor: "Yasser Nabil", credits: 3, description: "Supervised and unsupervised learning, model evaluation, and basic ML pipelines." },
+  { title: "Linear Algebra", code: "MA201", instructor: "Salma Mansour", credits: 3, description: "Vectors, matrices, linear systems, eigenvalues, and applications in computing." },
+  { title: "Probability and Statistics", code: "MA210", instructor: "Nourhan Adel", credits: 3, description: "Probability rules, distributions, estimation, and hypothesis testing." },
+  { title: "Human Computer Interaction", code: "CS306", instructor: "Omar Farouk", credits: 2, description: "Usability principles, user research, prototyping, and interface evaluation." },
 ];
 
 module.exports = { admins, students, instructors, courses };
