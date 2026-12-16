@@ -141,7 +141,7 @@
   overflow-wrap: anywhere;
 
   span {
-    color: var(--muted-color);
+    color: #555555;
     font-size: 0.85rem;
   }
 }
@@ -162,7 +162,7 @@
 }
 
 .remove-action {
-  border-color: var(--error-color);
+  border-color: #a63232;
 }
 
 @media (max-width: 920px) {

@@ -9,11 +9,6 @@
   --accent: #75551c;
   --accent-soft: #9a7a42;
   --border: #e0d5c0;
-  --font-display: "Libre Caslon Display", "Times New Roman", serif;
-  --font-condensed: "Antonio", Impact, sans-serif;
-  --muted-color: #555555;
-  --success-color: #28633e;
-  --error-color: #a63232;
 }
 
 html.dark {
@@ -24,9 +19,6 @@ html.dark {
   --accent: var(--gold);
   --border: #777777;
   --accent-soft: #d6bd8d;
-  --muted-color: #c3c3c3;
-  --success-color: #91c9a1;
-  --error-color: #f2b8b5;
 }
 
 * {
@@ -52,6 +44,12 @@ a {
 
 button {
   font: inherit;
+  cursor: pointer;
+}
+
+.mode-button {
+  display: grid;
+  place-items: center;
   cursor: pointer;
 }
 

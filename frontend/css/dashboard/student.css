@@ -37,7 +37,11 @@ nav {
 
   .mode-button {
     min-width: 44px;
+    min-height: 44px;
     padding: 6px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--white);
     font-size: 1.35rem;
     line-height: 1;
   }
@@ -138,7 +142,7 @@ nav {
   }
 
   p {
-    color: var(--muted-color);
+    color: #555555;
   }
 }
 
@@ -200,13 +204,13 @@ nav {
 }
 
 .error-state {
-  color: var(--error-color);
+  color: #a63232;
 }
 
 .message {
   width: min(100% - 32px, 1280px);
   margin: 24px auto;
-  color: var(--success-color);
+  color: #28633e;
 }
 
 .message:empty {

@@ -1,26 +1,26 @@
-
 const page = document.documentElement;
 const modeButton = document.querySelector(".mode-button");
-const modeIcon = modeButton && modeButton.querySelector("i");
-
-function updateModeIcon(darkMode) {
-  if (!modeIcon) return;
-
-  modeIcon.classList.toggle("fa-moon", !darkMode);
-  modeIcon.classList.toggle("fa-sun", darkMode);
-  modeButton.title = darkMode ? "Switch to light mode" : "Switch to dark mode";
-}
 
 // Dark Mode
-page.classList.toggle("dark", localStorage.getItem("theme") === "dark");
+function updateModeIcon(darkMode) {
+  if (!modeButton) return;
+
+  modeButton.classList.toggle("fa-moon", !darkMode);
+  modeButton.classList.toggle("fa-sun", darkMode);
+}
+
+const savedDarkMode = localStorage.getItem("theme") === "dark";
+page.classList.toggle("dark", savedDarkMode);
+updateModeIcon(savedDarkMode);
 
 if (modeButton) {
-  modeButton.addEventListener("click", () => {
-    page.classList.toggle("dark");
+  function toggleTheme() {
+    const darkMode = page.classList.toggle("dark");
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+    updateModeIcon(darkMode);
+  }
 
-    const theme = page.classList.contains("dark") ? "dark" : "light";
-    localStorage.setItem("theme", theme);
-  });
+  modeButton.addEventListener("click", toggleTheme);
 }
 
 // Mobile Menu
