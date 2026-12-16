@@ -17,25 +17,25 @@ Students can browse the course catalog, open a course to see its details, and en
 
 ## Pages and Dashboards
 
-| Page | File | Purpose |
-|---|---|---|
-| Landing page | `frontend/index.html` | University overview, news, services, campus life, contact |
-| Courses | `frontend/courses.html` | Browse and search all courses |
-| Course details | `frontend/course-details.html` | Full information about a single course |
-| Sign in | `frontend/login.html` | Authenticate and route to the correct dashboard |
-| Student dashboard | `frontend/dashboard/student.html` | My courses and available courses |
-| Instructor dashboard | `frontend/dashboard/instructor.html` | My classes, students, and grades |
-| Admin dashboard | `frontend/dashboard/admin.html` | Manage students, instructors, and courses |
+| Page                 | File                                 | Purpose                                                   |
+| -------------------- | ------------------------------------ | --------------------------------------------------------- |
+| Landing page         | `frontend/index.html`                | University overview, news, services, campus life, contact |
+| Courses              | `frontend/courses.html`              | Browse and search all courses                             |
+| Course details       | `frontend/course-details.html`       | Full information about a single course                    |
+| Sign in              | `frontend/login.html`                | Authenticate and route to the correct dashboard           |
+| Student dashboard    | `frontend/dashboard/student.html`    | My courses and available courses                          |
+| Instructor dashboard | `frontend/dashboard/instructor.html` | My classes, students, and grades                          |
+| Admin dashboard      | `frontend/dashboard/admin.html`      | Manage students, instructors, and courses                 |
 
 ## Tech Stack
 
-| Layer | Technologies |
-|---|---|
-| Front end | HTML, CSS, Vanilla JavaScript (Fetch API) |
-| Back end | Node.js, Express.js |
-| Database | MongoDB with Mongoose |
-| Authentication | bcryptjs, sessionStorage |
-| Tooling | dotenv, cors, nodemon |
+| Layer          | Technologies                              |
+| -------------- | ----------------------------------------- |
+| Front end      | HTML, CSS, Vanilla JavaScript (Fetch API) |
+| Back end       | Node.js, Express.js                       |
+| Database       | MongoDB with Mongoose                     |
+| Authentication | bcryptjs, sessionStorage                  |
+| Tooling        | dotenv, cors, nodemon                     |
 
 ## Project Structure
 
@@ -116,10 +116,10 @@ The Express server serves the frontend files directly, so no separate live serve
 
 All seeded accounts use the password `123456`. The role is detected from the email prefix: `ad.` for admin, `st.` for student, and `in.` for instructor.
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `ad.mona@alexu.edu.eg` | `123456` |
-| Student | `st.2024001@alexu.edu.eg` | `123456` |
+| Role       | Email                     | Password |
+| ---------- | ------------------------- | -------- |
+| Admin      | `ad.mona@alexu.edu.eg`    | `123456` |
+| Student    | `st.2024001@alexu.edu.eg` | `123456` |
 | Instructor | `in.mohamed@alexu.edu.eg` | `123456` |
 
 The seed creates 5 admins, 5 students, 5 instructors, and 5 courses.
@@ -130,79 +130,79 @@ Base URL: `http://localhost:3000/api`
 
 ### Authentication
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/login` | Sign in and return the user's role and profile |
+| Method | Endpoint          | Description                                    |
+| ------ | ----------------- | ---------------------------------------------- |
+| POST   | `/api/auth/login` | Sign in and return the user's role and profile |
 
 ### Courses
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/courses` | List all courses |
-| GET | `/api/courses/:id` | Get a single course by ID |
-| POST | `/api/courses` | Create a course and resolve its instructor |
-| PUT | `/api/courses/:id` | Update an existing course |
+| Method | Endpoint           | Description                                 |
+| ------ | ------------------ | ------------------------------------------- |
+| GET    | `/api/courses`     | List all courses                            |
+| GET    | `/api/courses/:id` | Get a single course by ID                   |
+| POST   | `/api/courses`     | Create a course and resolve its instructor  |
+| PUT    | `/api/courses/:id` | Update an existing course                   |
 | DELETE | `/api/courses/:id` | Delete a course and its related enrollments |
 
 ### Enrollments
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/enrollments` | List all enrollments with course details |
-| POST | `/api/enrollments` | Enroll a student in a course |
+| Method | Endpoint           | Description                              |
+| ------ | ------------------ | ---------------------------------------- |
+| GET    | `/api/enrollments` | List all enrollments with course details |
+| POST   | `/api/enrollments` | Enroll a student in a course             |
 
 ### Students
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/students` | List all students without passwords |
-| POST | `/api/students` | Create a student with an `st.` email |
-| GET | `/api/students/:studentId/enrollments` | Get a student's courses and grades |
+| Method | Endpoint                               | Description                          |
+| ------ | -------------------------------------- | ------------------------------------ |
+| GET    | `/api/students`                        | List all students without passwords  |
+| POST   | `/api/students`                        | Create a student with an `st.` email |
+| GET    | `/api/students/:studentId/enrollments` | Get a student's courses and grades   |
 
 ### Instructors
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/instructors` | List all instructors without passwords |
-| POST | `/api/instructors` | Create an instructor with an `in.` email |
-| GET | `/api/instructors/:instructorId/courses` | Get the courses assigned to an instructor |
-| GET | `/api/instructors/:instructorId/courses/:courseId/enrollments` | Get the roster of one assigned course |
-| PATCH | `/api/instructors/:instructorId/enrollments/:enrollmentId/grade` | Save a grade between 0 and 100 |
-| DELETE | `/api/instructors/:instructorId/enrollments/:enrollmentId` | Remove a student from a course |
+| Method | Endpoint                                                         | Description                               |
+| ------ | ---------------------------------------------------------------- | ----------------------------------------- |
+| GET    | `/api/instructors`                                               | List all instructors without passwords    |
+| POST   | `/api/instructors`                                               | Create an instructor with an `in.` email  |
+| GET    | `/api/instructors/:instructorId/courses`                         | Get the courses assigned to an instructor |
+| GET    | `/api/instructors/:instructorId/courses/:courseId/enrollments`   | Get the roster of one assigned course     |
+| PATCH  | `/api/instructors/:instructorId/enrollments/:enrollmentId/grade` | Save a grade between 0 and 100            |
+| DELETE | `/api/instructors/:instructorId/enrollments/:enrollmentId`       | Remove a student from a course            |
 
 ### Error Responses
 
-| Status | Meaning |
-|---|---|
-| `400` | Missing or invalid data, invalid ID, invalid grade, duplicate record |
-| `401` | Invalid email or password |
-| `403` | Instructor is not assigned to that course |
-| `404` | Requested resource was not found |
-| `500` | Unexpected server error |
+| Status | Meaning                                                              |
+| ------ | -------------------------------------------------------------------- |
+| `400`  | Missing or invalid data, invalid ID, invalid grade, duplicate record |
+| `401`  | Invalid email or password                                            |
+| `403`  | Instructor is not assigned to that course                            |
+| `404`  | Requested resource was not found                                     |
+| `500`  | Unexpected server error                                              |
 
 ## Database Models
 
-| Model | Fields |
-|---|---|
-| Admin | `id`, `name`, `email`, `password`, `phoneNumber` |
-| Student | `id`, `name`, `email`, `password`, `phoneNumber`, `level`, `department` |
-| Instructor | `id`, `name`, `email`, `password`, `phoneNumber` |
-| Course | `title`, `code`, `description`, `instructorId`, `instructor`, `credits` |
-| Enrollment | `student`, `course`, `status`, `grade` |
+| Model      | Fields                                                                  |
+| ---------- | ----------------------------------------------------------------------- |
+| Admin      | `id`, `name`, `email`, `password`, `phoneNumber`                        |
+| Student    | `id`, `name`, `email`, `password`, `phoneNumber`, `level`, `department` |
+| Instructor | `id`, `name`, `email`, `password`, `phoneNumber`                        |
+| Course     | `title`, `code`, `description`, `instructorId`, `instructor`, `credits` |
+| Enrollment | `student`, `course`, `status`, `grade`                                  |
 
 Passwords are stored as bcrypt hashes. An index prevents a student from enrolling in the same course twice.
 
 ## Team Members
 
-| Name | Student ID | Main Contribution |
-|---|---|---|
-| Kareem Mohamed Abdelghany Elramady | 2406247728 | Landing page and light/dark theme |
-| Mohamed Ahmed Mohamed Saleh | 2406248869 | Courses and course detail pages |
-| Youssef Hamada Khamis Mohamed | 2406245171 | Backend routes and database models |
-| Youssef Abdulmonem Mohamed Elkermany | 2406249130 | Authentication and dashboards |
-| Mona Abdelwahab Hamdy Abdelwahab | 2402242852 | Seed data, testing, and documentation |
-| Moataz Khaled Fouad | 2406241915 | Seed data, testing, and documentation |
-| Hager Ibrahim Mahmoud | 2402249537 | Seed data, testing, and documentation |
+| Name                                 | Student ID | Main Contribution                       |
+| ------------------------------------ | ---------- | --------------------------------------- |
+| Kareem Mohamed Abdelghany Elramady   | 2406247728 | Dashboards and Project Management       |
+| Mohamed Ahmed Mohamed Saleh          | 2406248869 | Courses and course detail pages         |
+| Youssef Hamada Khamis Mohamed        | 2406245171 | Backend routes and database models      |
+| Youssef Abdulmonem Mohamed Elkermany | 2406249130 | Login and Authentication                |
+| Mona Abdelwahab Hamdy Abdelwahab     | 2402242852 | Course details page and API integration |
+| Moataz Khaled Fouad                  | 2406241915 | Landing page and light/dark theme       |
+| Hager Ibrahim Mahmoud                | 2402249537 | Backend routes and database models      |
 
 ## Screenshots
 
