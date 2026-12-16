@@ -7,7 +7,7 @@ Students can browse the course catalog, open a course to see its details, and en
 ## Features
 
 - Responsive landing page with a persisted light/dark theme and mobile navigation
-- Course catalog loaded from the API with instant search by title or code
+- Featured courses loaded from the API on the landing page
 - Course detail pages driven by the database, not hard-coded content
 - Secure sign-in with bcrypt-hashed passwords and role detection from the email prefix
 - Student dashboard: enrolled courses, completed courses, and available courses with one-click enrollment
@@ -20,7 +20,6 @@ Students can browse the course catalog, open a course to see its details, and en
 | Page                 | File                                 | Purpose                                                   |
 | -------------------- | ------------------------------------ | --------------------------------------------------------- |
 | Landing page         | `frontend/index.html`                | University overview, news, services, campus life, contact |
-| Courses              | `frontend/courses.html`              | Browse and search all courses                             |
 | Course details       | `frontend/course-details.html`       | Full information about a single course                    |
 | Sign in              | `frontend/login.html`                | Authenticate and route to the correct dashboard           |
 | Student dashboard    | `frontend/dashboard/student.html`    | My courses and available courses                          |
@@ -65,7 +64,7 @@ Learning_Management_System/
 │   │   └── ...
 │   ├── js/
 │   │   ├── dashboard/
-│   │   └── main.js, courses.js, course-details.js, login.js
+│   │   └── main.js, course-details.js, login.js
 │   ├── dashboard/
 │   │   ├── admin.html
 │   │   ├── instructor.html
@@ -73,7 +72,6 @@ Learning_Management_System/
 │   ├── images/
 │   ├── webfonts/
 │   ├── index.html
-│   ├── courses.html
 │   ├── course-details.html
 │   └── login.html
 └── docs/
@@ -91,7 +89,7 @@ Learning_Management_System/
 Create a `.env` file inside the `backend` folder:
 
 ```env
-MONGO_URI=mongodb://127.0.0.1:27017/alexandria-lms
+mongodb://127.0.0.1:27017/lms
 PORT=3000
 ```
 
@@ -194,15 +192,15 @@ Passwords are stored as bcrypt hashes. An index prevents a student from enrollin
 
 ## Team Members
 
-| Name                                 | Student ID | Main Contribution                       |
-| ------------------------------------ | ---------- | --------------------------------------- |
-| Kareem Mohamed Abdelghany Elramady   | 2406247728 | Dashboards and Project Management       |
-| Mohamed Ahmed Mohamed Saleh          | 2406248869 | Courses and course detail pages         |
-| Youssef Hamada Khamis Mohamed        | 2406245171 | Backend routes and database models      |
-| Youssef Abdulmonem Mohamed Elkermany | 2406249130 | Login and Authentication                |
-| Mona Abdelwahab Hamdy Abdelwahab     | 2402242852 | Course details page and API integration |
-| Moataz Khaled Fouad                  | 2406241915 | Landing page and light/dark theme       |
-| Hager Ibrahim Mahmoud                | 2402249537 | Backend routes and database models      |
+| Name                                 | Student ID | Main Contribution                    |
+| ------------------------------------ | ---------- | ------------------------------------ |
+| Kareem Mohamed Abdelghany Elramady   | 2406247728 | Dashboards and Project Management    |
+| Mohamed Ahmed Mohamed Saleh          | 2406248869 | Course detail page and visual design |
+| Youssef Hamada Khamis Mohamed        | 2406245171 | Backend routes and database models   |
+| Youssef Abdulmonem Mohamed Elkermany | 2406249130 | Login and Authentication             |
+| Mona Abdelwahab Hamdy Abdelwahab     | 2402242852 | Course details API and dynamic data  |
+| Moataz Khaled Fouad                  | 2406241915 | Landing page and light/dark theme    |
+| Hager Ibrahim Mahmoud                | 2402249537 | Backend routes and database models   |
 
 ## Screenshots
 
@@ -213,10 +211,6 @@ Passwords are stored as bcrypt hashes. An index prevents a student from enrollin
 ### Landing Page — Dark
 
 ![Landing page in dark mode](docs/screenshots/landing-dark.png)
-
-### Courses
-
-![Courses page](docs/screenshots/courses.png)
 
 ### Student Dashboard
 
