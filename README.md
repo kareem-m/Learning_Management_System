@@ -116,11 +116,11 @@ All seeded accounts use the password `123456`. The role is detected from the ema
 
 | Role       | Email                     | Password |
 | ---------- | ------------------------- | -------- |
-| Admin      | `ad.mona@alexu.edu.eg`    | `123456` |
+| Admin      | `ad.ayman@alexu.edu.eg`   | `123456` |
 | Student    | `st.2024001@alexu.edu.eg` | `123456` |
 | Instructor | `in.mohamed@alexu.edu.eg` | `123456` |
 
-The seed creates 5 admins, 5 students, 5 instructors, and 5 courses.
+The seed creates 5 admins, 5 students, 5 instructors, and 12 courses.
 
 ## API Reference
 
@@ -151,11 +151,12 @@ Base URL: `http://localhost:3000/api`
 
 ### Students
 
-| Method | Endpoint                               | Description                          |
-| ------ | -------------------------------------- | ------------------------------------ |
-| GET    | `/api/students`                        | List all students without passwords  |
-| POST   | `/api/students`                        | Create a student with an `st.` email |
-| GET    | `/api/students/:studentId/enrollments` | Get a student's courses and grades   |
+| Method | Endpoint                               | Description                            |
+| ------ | -------------------------------------- | -------------------------------------- |
+| GET    | `/api/students`                        | List all students without passwords    |
+| POST   | `/api/students`                        | Create a student with an `st.` email   |
+| DELETE | `/api/students/:studentId`             | Delete a student and their enrollments |
+| GET    | `/api/students/:studentId/enrollments` | Get a student's courses and grades     |
 
 ### Instructors
 
@@ -163,6 +164,7 @@ Base URL: `http://localhost:3000/api`
 | ------ | ---------------------------------------------------------------- | ----------------------------------------- |
 | GET    | `/api/instructors`                                               | List all instructors without passwords    |
 | POST   | `/api/instructors`                                               | Create an instructor with an `in.` email  |
+| DELETE | `/api/instructors/:instructorId`                                 | Delete an instructor and unassign courses |
 | GET    | `/api/instructors/:instructorId/courses`                         | Get the courses assigned to an instructor |
 | GET    | `/api/instructors/:instructorId/courses/:courseId/enrollments`   | Get the roster of one assigned course     |
 | PATCH  | `/api/instructors/:instructorId/enrollments/:enrollmentId/grade` | Save a grade between 0 and 100            |
