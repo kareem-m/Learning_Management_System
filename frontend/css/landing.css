@@ -6,65 +6,47 @@ nav {
   color: var(--white);
   border-bottom: 1px solid #ffffff60;
   transition: all 0.5s;
+
+  &.scrolled {
+    background-color: var(--background);
+    color: var(--text-color);
+    border-color: var(--border);
+
+    .container {
+      min-height: 70px;
+    }
+  }
+
+  .container {
+    min-height: 104px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    transition: min-height 0.5s;
+
+    .logo {
+      font-weight: 700;
+      line-height: 1.2;
+      font-size: clamp(1rem, 2vw, 1.45rem);
+      span {
+        display: block;
+        margin-top: 4px;
+        font: 0.7rem Arial, sans-serif;
+      }
+    }
+  }
 }
 
-nav.scrolled {
-  background-color: var(--background);
-  color: var(--text-color);
-  border-color: var(--border);
-}
 
-nav .logo,
-nav .links,
-nav .mode-button,
-nav .menu-button {
-  text-shadow: 0 1px 4px var(--black), 0 0 8px var(--black);
-  transition: text-shadow 520ms ease-in-out;
-}
-
-nav.scrolled .logo,
-nav.scrolled .links,
-nav.scrolled .mode-button,
-nav.scrolled .menu-button {
-  text-shadow: none;
-}
-
-nav .links {
-  font-family: Arial, sans-serif;
-}
-
-.university-name {
-  font-size: clamp(1rem, 2vw, 1.45rem);
-}
-
-.university-name span {
-  display: block;
-  margin-top: 4px;
-  font: 0.7rem Arial, sans-serif;
-}
 
 .nav-content,
 .links,
 .nav-actions {
   display: flex;
-  align-items: center;
   gap: 20px;
 }
 
-.nav-content {
-  min-height: 104px;
-  justify-content: space-between;
-  transition: min-height 520ms ease-in-out;
-}
-
-nav.scrolled .nav-content {
-  min-height: 70px;
-}
-
-.logo {
-  font-weight: 700;
-  line-height: 1.2;
-}
 
 .logo,
 .links a {
