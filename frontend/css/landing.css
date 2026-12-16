@@ -1,3 +1,4 @@
+
 nav {
   position: fixed;
   inset: 0 0 auto;
@@ -110,7 +111,7 @@ nav .links {
   padding: 110px 0 18px;
   background:
     linear-gradient(to bottom, transparent 35%, #1c1c1c 100%),
-    url("../images/landing.webp") center / cover no-repeat;
+    url("/frontend/images/Alexandria-university-building.jpeg") center / cover no-repeat;
   color: var(--white);
 }
 
@@ -241,7 +242,7 @@ nav .links {
 }
 
 .about-tabs button:hover,
-.about-tabs button[aria-selected="true"] {
+.about-tabs button.active {
   border-bottom-color: var(--accent);
   color: var(--accent);
 }
@@ -935,14 +936,12 @@ html.dark .contact-callout .button {
   }
 }
 
-
 @media (max-width: 420px) {
   .news-grid,
   .news-grid.filtered {
     grid-template-columns: 1fr;
   }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   .resource-cards a {
