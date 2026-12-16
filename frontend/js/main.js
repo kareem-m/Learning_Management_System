@@ -1,101 +1,68 @@
+
 const page = document.documentElement;
 const modeButton = document.querySelector(".mode-button");
 
-// keep the selected theme between pages
+// Dark Mode
 page.classList.toggle("dark", localStorage.getItem("theme") === "dark");
 
 if (modeButton) {
-  function updateThemeLabel() {
-    const label = page.classList.contains("dark")
-      ? "Switch to light mode"
-      : "Switch to dark mode";
-    modeButton.setAttribute("aria-label", label);
-  }
-
-  updateThemeLabel();
   modeButton.addEventListener("click", () => {
-    const darkMode = page.classList.toggle("dark");
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
-    updateThemeLabel();
+    page.classList.toggle("dark");
+
+    const theme = page.classList.contains("dark") ? "dark" : "light";
+    localStorage.setItem("theme", theme);
   });
 }
 
+// Mobile Menu
 const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector("#navigation");
 
 if (menuButton && navigation) {
-  function setMenu(open) {
-    navigation.classList.toggle("open", open);
-    menuButton.setAttribute("aria-expanded", String(open));
-  }
-
   menuButton.addEventListener("click", () => {
-    setMenu(!navigation.classList.contains("open"));
+    navigation.classList.toggle("open");
   });
 
   navigation.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMenu(false));
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && navigation.classList.contains("open")) {
-      setMenu(false);
-      menuButton.focus();
-    }
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+    });
   });
 }
 
+// Navbar Scroll
 const siteNav = document.querySelector(".site-nav");
 
-if (siteNav) {
-  function updateHeader() {
-    siteNav.classList.toggle("scrolled", window.scrollY > 24);
-  }
+window.addEventListener("scroll", () => {
+  siteNav?.classList.toggle("scrolled", window.scrollY > 24);
+});
 
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-  window.addEventListener("pageshow", updateHeader);
-}
+// About Tabs
+const aboutTabs = document.querySelectorAll(".about-tabs button");
 
-const aboutTabs = [...document.querySelectorAll(".about-tabs button")];
+aboutTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    aboutTabs.forEach((item) => {
+      item.classList.remove("active");
+      document.getElementById(item.dataset.target).hidden = true;
+    });
 
-function selectAboutTab(selectedTab) {
-  aboutTabs.forEach((tab) => {
-    const active = tab === selectedTab;
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
-  });
-}
-
-aboutTabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => selectAboutTab(tab));
-  tab.addEventListener("keydown", (event) => {
-    let nextIndex;
-
-    if (event.key === "ArrowRight") nextIndex = (index + 1) % aboutTabs.length;
-    if (event.key === "ArrowLeft") nextIndex = (index - 1 + aboutTabs.length) % aboutTabs.length;
-    if (event.key === "Home") nextIndex = 0;
-    if (event.key === "End") nextIndex = aboutTabs.length - 1;
-    if (nextIndex === undefined) return;
-
-    event.preventDefault();
-    const nextTab = aboutTabs[nextIndex];
-    selectAboutTab(nextTab);
-    nextTab.focus();
+    tab.classList.add("active");
+    document.getElementById(tab.dataset.target).hidden = false;
   });
 });
 
+// News Filter
 const newsTopics = document.querySelector("#news-topics");
+const newsGrid = document.querySelector(".news-grid");
 
-if (newsTopics) {
-  const newsGrid = document.querySelector(".news-grid");
-
+if (newsTopics && newsGrid) {
   newsTopics.addEventListener("change", () => {
     const selectedTopic = newsTopics.value;
-    newsGrid.classList.toggle("filtered", selectedTopic !== "");
+
     newsGrid.querySelectorAll(".news-story").forEach((story) => {
-      story.hidden = selectedTopic !== "" && story.dataset.topic !== selectedTopic;
+      story.hidden =
+        selectedTopic !== "" && story.dataset.topic !== selectedTopic;
     });
   });
 }
