@@ -16,7 +16,6 @@ function showCourse(course) {
   document.querySelector("#course-title").textContent = course.title;
   document.querySelector("#course-description").textContent = course.description || "";
   document.querySelector("#course-instructor").textContent = course.instructor;
-  document.querySelector("#course-category").textContent = course.category;
   document.querySelector("#course-credits").textContent = course.credits;
 
   const image = document.querySelector("#course-image");

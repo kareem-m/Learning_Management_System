@@ -14,9 +14,9 @@ const courseSchema = new mongoose.Schema(
       uppercase: true,
       trim: true,
     },
-    instructor: {
+    description: {
       type: String,
-      required: [true, "Instructor is required"],
+      default: "",
       trim: true,
     },
     instructorId: {
@@ -24,16 +24,16 @@ const courseSchema = new mongoose.Schema(
       ref: "Instructor",
       default: null,
     },
+    instructor: {
+      type: String,
+      required: [true, "Instructor is required"],
+      trim: true,
+    },
     credits: {
       type: Number,
       required: [true, "Credit hours are required"],
       min: [1, "Credit hours must be at least 1"],
       max: [6, "Credit hours can't be more than 6"],
-    },
-    description: {
-      type: String,
-      default: "",
-      trim: true,
     }
   }
 );

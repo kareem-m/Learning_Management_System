@@ -37,9 +37,7 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    const user = await Model.findOne({
-      email: normalizedEmail,
-    });
+    const user = await Model.findOne({email: normalizedEmail});
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
       return res.status(401).json({

@@ -6,7 +6,6 @@ const grid = document.querySelector("#course-grid");
 const message = document.querySelector("#courses-message");
 const count = document.querySelector("#courses-count");
 const searchInput = document.querySelector("#course-search");
-const categorySelect = document.querySelector("#course-category");
 
 let courses = [];
 
@@ -18,21 +17,10 @@ function escapeHTML(value) {
     .replaceAll('"', "&quot;");
 }
 
-async function getCourses(category = "") {
-  const query = category ? `?category=${encodeURIComponent(category)}` : "";
-  const response = await fetch(`${API_URL}/courses${query}`);
+async function getCourses() {
+  const response = await fetch(`${API_URL}/courses`);
   if (!response.ok) throw new Error(`Server returned ${response.status}`);
   return response.json();
-}
-
-function fillCategories(list) {
-  const categories = [...new Set(list.map((course) => course.category))].sort();
-  categories.forEach((category) => {
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-    categorySelect.append(option);
-  });
 }
 
 function renderCourses() {
@@ -57,7 +45,7 @@ function renderCourses() {
 
   count.textContent = `${shown.length} ${shown.length === 1 ? "course" : "courses"}`;
   message.textContent = shown.length === 0
-    ? "No courses match your search. Try another title or category."
+    ? "No courses match your search. Try another title or code."
     : "";
 }
 
@@ -65,7 +53,7 @@ async function loadCourses() {
   message.textContent = "Loading courses…";
   grid.innerHTML = "";
   try {
-    courses = await getCourses(categorySelect.value);
+    courses = await getCourses();
     renderCourses();
   } catch (error) {
     count.textContent = "";
@@ -75,6 +63,5 @@ async function loadCourses() {
 }
 
 searchInput.addEventListener("input", renderCourses);
-categorySelect.addEventListener("change", loadCourses);
 
-loadCourses().then(() => fillCategories(courses));
+loadCourses();

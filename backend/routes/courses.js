@@ -7,9 +7,7 @@ const router = express.Router();
 const handle = (route) => (req, res, next) => route(req, res).catch(next);
 
 router.get("/", handle(async (req, res) => {
-  const filter = {};
-  if (req.query.category) filter.category = String(req.query.category);
-  res.json(await Course.find(filter));
+  res.json(await Course.find());
 }));
 
 router.get("/:id", handle(async (req, res) => {
