@@ -2,7 +2,7 @@
   min-height: 100svh;
   background:
     linear-gradient(#1c1c1c66, #1c1c1cbb),
-    url("../images/landing.webp") center / cover no-repeat,
+    url("/frontend/images/Alexandria-university-building.jpg") center / cover no-repeat,
     var(--black);
   color: var(--white);
 }
