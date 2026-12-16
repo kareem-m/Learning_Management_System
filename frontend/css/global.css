@@ -80,14 +80,16 @@ button {
 .button {
   display: inline-block;
   padding: 10px 18px;
-  background-color: var(--gold);
-  color: var(--black);
+  background-color: #c7a66a;
+  color: #18324b;
   font-weight: 700;
   text-decoration: none;
 }
 
 .button:hover {
   text-decoration: underline;
+  background-color: #b18e50;
+  color: #18324b;
 }
 
 .text-link {

@@ -1,3 +1,15 @@
+
+:root {
+  --gold: #c7a66a;
+  --black: #292929;
+  --white: #ffffff;
+  --background: #f5f0e6;
+  --surface: #ffffff;
+  --text-color: #292929;
+  --accent: #96363a;
+  --border: #e3d7c4;
+}
+
 nav {
   position: fixed;
   inset: 0 0 auto;
@@ -29,6 +41,7 @@ nav {
       font-weight: 700;
       line-height: 1.2;
       font-size: clamp(1rem, 2vw, 1.45rem);
+
       span {
         display: block;
         margin-top: 4px;
@@ -48,7 +61,7 @@ nav {
       display: flex;
       gap: 20px;
     }
-    
+
     .nav-actions {
       display: flex;
       gap: 20px;
@@ -60,7 +73,6 @@ nav {
   }
 }
 
-
 .landing {
   display: flex;
   flex-direction: column;
@@ -68,15 +80,16 @@ nav {
   align-items: center;
   gap: 18px;
   min-height: 100vh;
-  background: linear-gradient(#1c1c1c66, #1c1c1cbb), url("/images/Alexandria-university-building.jpg") center / cover no-repeat;
-  
+  background: linear-gradient(rgba(15, 35, 55, 0.38),
+    rgba(15, 35, 55, 0.68)), url("/frontend/images/Alexandria-university-building.jpg") center / cover no-repeat;
+  color: var(--white);
+
   .container {
     display: grid;
     grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: clamp(20px, 4vw, 58px);
-    
-    
+
     .hero-intro h1 {
       margin: 0 0 12px;
       font-size: clamp(2rem, 4vw, 3.5rem);
@@ -87,15 +100,18 @@ nav {
     .hero-link {
       h2 {
         margin: 0 0 8px;
-        color: var(--gold);
+        color: #d6b878;
         font: 700 1rem Arial, sans-serif;
       }
+
       a {
         position: relative;
         display: inline-block;
         margin-top: 6px;
         border-bottom: 1px solid #ffffff60;
         text-decoration: none;
+        color: #ffffff;
+        border-bottom-color: #d6b878;
       }
     }
   }
@@ -137,7 +153,6 @@ nav {
 }
 
 .about {
-  
   padding-block: clamp(42px, 5vw, 68px);
   font-family: "Inter", Arial, sans-serif;
 }
@@ -302,7 +317,7 @@ nav {
 .news-story a:focus-visible,
 .news-more a:hover,
 .news-more a:focus-visible {
-  color: var(--accent);
+  color: #d6b878;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -342,8 +357,6 @@ nav {
 .university-news {
   background-color: var(--surface);
 }
-
-
 
 .news-header {
   display: flex;
@@ -658,7 +671,7 @@ nav {
   width: min(100% - 32px, 1280px);
   padding: clamp(24px, 4vw, 60px);
   border-radius: 8px 8px 0 0;
-  background-color: #e4e4e4;
+  background-color: #eee5d7;
 }
 
 .contact-callout p {
@@ -672,7 +685,7 @@ nav {
 }
 
 html.dark .contact-callout {
-  background-color: #353535;
+  background-color: #292929;
 }
 
 html.dark .contact-callout .button {
@@ -711,7 +724,7 @@ html.dark .contact-callout .button {
 }
 
 .footer-links a:hover {
-  color: #75551c;
+  color: #96363a;
 }
 
 .footer-contact {
@@ -725,7 +738,7 @@ html.dark .contact-callout .button {
 
 .footer-bottom {
   padding-block: 12px;
-  background: var(--black);
+  background: #18324b;
   color: var(--white);
 }
 
