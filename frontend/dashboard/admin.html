@@ -1,77 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard | Alexandria University</title>
-  <link rel="stylesheet" href="../css/all.min.css">
-  <link rel="stylesheet" href="../css/global.css">
-  <link rel="stylesheet" href="../css/dashboard/student.css">
-  <link rel="stylesheet" href="../css/dashboard/management.css">
-  <script src="../js/main.js" defer></script>
-  <script src="../js/dashboard/admin.js" defer></script>
-</head>
-<body class="student-dashboard admin-dashboard">
-  <nav>
-    <div class="container">
-      <a class="university-name" href="../index.html">Alexandria University</a>
-      <div class="nav-actions">
-        <i class="fa-solid fa-moon mode-icon mode-button" role="button" tabindex="0" title="Switch to dark mode"></i>
-        <button id="logout-button" type="button">Sign out</button>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Alexandria University</title>
+    <link rel="stylesheet" href="../css/all.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard/dashboard.css">
+    <link rel="stylesheet" href="../css/dashboard/admin.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/dashboard/admin.js" defer></script>
+  </head>
+  <body class="dashboard admin-dashboard">
+    <nav>
+      <div class="container">
+        <a class="university-name" href="../index.html">Alexandria University</a>
+        <div class="nav-actions">
+          <i class="fa-solid fa-moon mode-button" role="button" tabindex="0" title="Switch to dark mode"></i>
+          <button id="logout-button" type="button">Sign out</button>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <main class="container dashboard-content">
-    <section class="welcome">
-      <div>
-        <p>ADMIN PORTAL</p>
-        <h1>Welcome, <span id="admin-name">Admin</span></h1>
-        <div class="student-info"><span id="admin-email"></span><span>Administration Portal</span></div>
+    <main class="container dashboard-content">
+      <section class="welcome">
+        <div>
+          <p>ADMIN PORTAL</p>
+          <h1>Welcome, <span id="admin-name">Admin</span></h1>
+          <div class="student-info"><span id="admin-email"></span><span>Administration Portal</span></div>
+        </div>
+      </section>
+
+      <p id="admin-message" class="message"></p>
+      <div class="management-grid">
+        <section class="management-panel">
+          <h2>Add student</h2>
+          <form id="student-form" class="management-form">
+            <label>Student ID<input name="id" required></label>
+            <label>Full name<input name="name" required></label>
+            <label>Email (must start with st.)<input name="email" type="email" placeholder="st.name@alexu.edu.eg" required></label>
+            <label>Temporary password<input name="password" type="password" required minlength="6"></label>
+            <label>Phone number<input name="phoneNumber" required></label>
+            <label>Level<select name="level" required><option value="">Choose level</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option></select></label>
+            <label>Department<input name="department" required></label>
+            <button class="enroll-button" type="submit">Create student</button>
+          </form>
+        </section>
+
+        <section class="management-panel">
+          <h2>Add instructor</h2>
+          <form id="instructor-form" class="management-form">
+            <label>Instructor ID<input name="id" required></label>
+            <label>Full name<input name="name" required></label>
+            <label>Email (must start with in.)<input name="email" type="email" placeholder="in.name@alexu.edu.eg" required></label>
+            <label>Temporary password<input name="password" type="password" required minlength="6"></label>
+            <label>Phone number<input name="phoneNumber" required></label>
+            <button class="enroll-button" type="submit">Create instructor</button>
+          </form>
+        </section>
+
+        <section class="management-panel management-panel-wide">
+          <h2>Create course</h2>
+          <form id="course-form" class="management-form">
+            <label>Course title<input name="title" required></label>
+            <label>Course code<input name="code" required></label>
+            <label>Credit hours<input name="credits" type="number" min="1" max="6" required></label>
+            <label>Instructor<select id="course-instructor" name="instructorId" required><option value="">Loading instructors...</option></select></label>
+            <label class="form-wide">Description<textarea name="description" rows="3"></textarea></label>
+            <button class="enroll-button" type="submit">Create course</button>
+          </form>
+        </section>
       </div>
-    </section>
 
-    <p id="admin-message" class="message"></p>
-    <div class="management-grid">
-      <section class="management-panel">
-        <h2>Add student</h2>
-        <form id="student-form" class="management-form">
-          <label>Student ID<input name="id" required></label>
-          <label>Full name<input name="name" required></label>
-          <label>Email (must start with st.)<input name="email" type="email" placeholder="st.name@alexu.edu.eg" required></label>
-          <label>Temporary password<input name="password" type="password" required minlength="6"></label>
-          <label>Phone number<input name="phoneNumber" required></label>
-          <label>Level<select name="level" required><option value="">Choose level</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option></select></label>
-          <label>Department<input name="department" required></label>
-          <button class="enroll-button" type="submit">Create student</button>
-        </form>
-      </section>
+      <div id="record-tables" class="record-tables">
+        <section class="management-panel">
+          <div class="record-table-heading">
+            <h2>Students</h2>
+            <label for="student-department-filter">
+              Department
+              <select id="student-department-filter">
+                <option value="">All departments</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-scroll">
+            <table class="record-table">
+              <thead>
+                <tr>
+                  <th scope="col">Student ID</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Level</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body">
+                <tr><td class="table-empty" colspan="7">Loading students...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <section class="management-panel">
-        <h2>Add instructor</h2>
-        <form id="instructor-form" class="management-form">
-          <label>Instructor ID<input name="id" required></label>
-          <label>Full name<input name="name" required></label>
-          <label>Email (must start with in.)<input name="email" type="email" placeholder="in.name@alexu.edu.eg" required></label>
-          <label>Temporary password<input name="password" type="password" required minlength="6"></label>
-          <label>Phone number<input name="phoneNumber" required></label>
-          <button class="enroll-button" type="submit">Create instructor</button>
-        </form>
-      </section>
+        <section class="management-panel">
+          <h2>Instructors</h2>
+          <div class="table-scroll">
+            <table class="record-table">
+              <thead>
+                <tr>
+                  <th scope="col">Instructor ID</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="instructors-table-body">
+                <tr><td class="table-empty" colspan="5">Loading instructors...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <section class="management-panel management-panel-wide">
-        <h2>Create course</h2>
-        <form id="course-form" class="management-form management-form-course">
-          <label>Course title<input name="title" required></label>
-          <label>Course code<input name="code" required></label>
-          <label>Credit hours<input name="credits" type="number" min="1" max="6" required></label>
-          <label>Instructor<select id="course-instructor" name="instructorId" required><option value="">Loading instructors...</option></select></label>
-          <label class="form-wide">Description<textarea name="description" rows="3"></textarea></label>
-          <button class="enroll-button" type="submit">Create course</button>
-        </form>
-      </section>
-    </div>
-  </main>
-  <footer class="dashboard-footer">Alexandria University · Administration Portal</footer>
-</body>
+        <section class="management-panel">
+          <h2>Courses</h2>
+          <div class="table-scroll">
+            <table class="record-table">
+              <thead>
+                <tr>
+                  <th scope="col">Course code</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Instructor</th>
+                  <th scope="col">Credits</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="courses-table-body">
+                <tr><td class="table-empty" colspan="5">Loading courses...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="dashboard-footer">Alexandria University · Administration Portal</footer>
+  </body>
 </html>

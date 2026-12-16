@@ -24,6 +24,23 @@ router.post("/", handle(async (req, res) => {
   res.status(201).json(result);
 }));
 
+router.delete("/:instructorId", handle(async (req, res) => {
+  const instructor = await Instructor.findById(req.params.instructorId);
+  if (!instructor) return res.status(404).json({ message: "Instructor not found" });
+
+  await Course.updateMany(
+    {
+      $or: [
+        { instructorId: instructor._id },
+        { instructorId: null, instructor: instructor.name },
+      ],
+    },
+    { $set: { instructorId: null, instructor: "Unassigned" } },
+  );
+  await instructor.deleteOne();
+  res.json({ message: "Instructor deleted; assigned courses are now unassigned" });
+}));
+
 router.get("/:instructorId/courses", handle(async (req, res) => {
   const instructor = await Instructor.findById(req.params.instructorId).select("name");
   if (!instructor) return res.status(404).json({ message: "Instructor not found" });

@@ -30,6 +30,17 @@ router.post("/", async (req, res, next) => {
   }
 });
 
+router.delete("/:studentId", async (req, res, next) => {
+  try {
+    const student = await Student.findByIdAndDelete(req.params.studentId);
+    if (!student) return res.status(404).json({ message: "Student not found" });
+    await Enrollment.deleteMany({ student: student._id });
+    res.json({ message: "Student and course enrollments deleted" });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/:studentId/enrollments", async (req, res, next) => {
   try {
     const student = await Student.findById(req.params.studentId).select("_id");

@@ -1,47 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instructor Dashboard | Alexandria University</title>
-  <link rel="stylesheet" href="../css/all.min.css">
-  <link rel="stylesheet" href="../css/global.css">
-  <link rel="stylesheet" href="../css/dashboard/student.css">
-  <link rel="stylesheet" href="../css/dashboard/management.css">
-  <script src="../js/main.js" defer></script>
-  <script src="../js/dashboard/instructor.js" defer></script>
-</head>
-<body class="student-dashboard instructor-dashboard">
-  <nav>
-    <div class="container">
-      <a class="university-name" href="../index.html">Alexandria University</a>
-      <div class="nav-actions">
-        <i class="fa-solid fa-moon mode-icon mode-button" role="button" tabindex="0" title="Switch to dark mode"></i>
-        <button id="logout-button" type="button">Sign out</button>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Dashboard | Alexandria University</title>
+    <link rel="stylesheet" href="../css/all.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard/dashboard.css">
+    <link rel="stylesheet" href="../css/dashboard/instructor.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/dashboard/instructor.js" defer></script>
+  </head>
+  <body class="dashboard instructor-dashboard">
+    <nav>
+      <div class="container">
+        <a class="university-name" href="../index.html">Alexandria University</a>
+        <div class="nav-actions">
+          <i class="fa-solid fa-moon mode-button" role="button" tabindex="0" title="Switch to dark mode"></i>
+          <button id="logout-button" type="button">Sign out</button>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <main class="container dashboard-content">
-    <section class="welcome">
-      <div>
-        <p>INSTRUCTOR PORTAL</p>
-        <h1>Welcome, <span id="instructor-name">Instructor</span></h1>
-        <div class="student-info"><span id="instructor-email"></span><span>My classes and students</span></div>
-      </div>
-    </section>
+    <main class="container dashboard-content">
+      <section class="welcome">
+        <div>
+          <p>INSTRUCTOR PORTAL</p>
+          <h1>Welcome, <span id="instructor-name">Instructor</span></h1>
+          <div class="student-info"><span id="instructor-email"></span><span>My classes and students</span></div>
+        </div>
+      </section>
 
-    <p id="instructor-message" class="message"></p>
-    <section class="management-panel">
-      <div class="section-heading"><h2>My courses</h2><span id="instructor-course-count"></span></div>
-      <div id="instructor-courses" class="course-list"><p class="loading-state">Loading your courses...</p></div>
-    </section>
+      <p id="instructor-message" class="message"></p>
+      <section class="management-panel">
+        <div class="section-heading"><h2>My courses</h2><span id="instructor-course-count"></span></div>
+        <div id="instructor-courses" class="course-list"><p class="loading-state">Loading your courses...</p></div>
+      </section>
 
-    <section id="roster-section" class="management-panel roster-panel" hidden>
-      <div class="section-heading"><h2 id="roster-title">Students</h2><span id="roster-count"></span></div>
-      <div id="course-roster" class="roster-list"><p class="loading-state">Choose a course to view its students.</p></div>
-    </section>
-  </main>
-  <footer class="dashboard-footer">Alexandria University · Instructor Portal</footer>
-</body>
+      <section id="roster-section" class="management-panel roster-panel" hidden>
+        <div class="section-heading"><h2 id="roster-title">Students</h2><span id="roster-count"></span></div>
+        <div id="course-roster" class="roster-list"><p class="loading-state">Choose a course to view its students.</p></div>
+      </section>
+    </main>
+    <footer class="dashboard-footer">Alexandria University · Instructor Portal</footer>
+  </body>
 </html>

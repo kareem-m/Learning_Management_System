@@ -1,0 +1,111 @@
+.instructor-dashboard {
+  .instructor-course-card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+
+    h3,
+    p {
+      margin-block: 4px;
+    }
+
+    button {
+      margin-top: auto;
+    }
+  }
+
+  .roster-panel[hidden] {
+    display: none;
+  }
+
+  .roster-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .roster-row {
+    display: grid;
+    grid-template-columns: minmax(160px, 1.5fr) auto minmax(120px, 0.6fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: var(--background);
+
+    label {
+      display: grid;
+      gap: 4px;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    input {
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-color);
+      font: inherit;
+    }
+
+  }
+
+  .roster-student {
+    display: grid;
+    overflow-wrap: anywhere;
+
+    span {
+      color: #555;
+      font-size: 0.85rem;
+    }
+  }
+
+  .small-action {
+    min-height: 40px;
+    padding: 7px 10px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--accent);
+      color: var(--white);
+    }
+  }
+
+  .remove-action {
+    border-color: #a63232;
+  }
+
+  @media (max-width: 920px) {
+    .roster-row {
+      grid-template-columns: minmax(160px, 1fr) auto auto;
+
+      label {
+        grid-column: 2;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .roster-row {
+      grid-template-columns: 1fr 1fr;
+
+      .roster-student {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        grid-column: auto;
+      }
+
+      .status-pill {
+        justify-self: start;
+      }
+    }
+  }
+}

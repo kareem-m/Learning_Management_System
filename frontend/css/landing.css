@@ -1,4 +1,3 @@
-
 :root {
   --gold: #c7a66a;
   --black: #292929;
@@ -80,8 +79,7 @@ nav {
   align-items: center;
   gap: 18px;
   min-height: 100vh;
-  background: linear-gradient(rgba(15, 35, 55, 0.38),
-    rgba(15, 35, 55, 0.68)), url("/frontend/images/Alexandria-university-building.jpg") center / cover no-repeat;
+  background: linear-gradient(#1c1c1c66, #1c1c1cbb), url("/images/Alexandria-university-building.jpg") center / cover no-repeat;
   color: var(--white);
 
   .container {
