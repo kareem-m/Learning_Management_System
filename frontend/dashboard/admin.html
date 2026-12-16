@@ -32,6 +32,7 @@
       </section>
 
       <p id="admin-message" class="message"></p>
+
       <div class="management-grid">
         <section class="management-panel">
           <h2>Add student</h2>
@@ -39,9 +40,18 @@
             <label>Student ID<input name="id" required></label>
             <label>Full name<input name="name" required></label>
             <label>Email (must start with st.)<input name="email" type="email" placeholder="st.name@alexu.edu.eg" required></label>
-            <label>Temporary password<input name="password" type="password" required minlength="6"></label>
+            <label>Password<input name="password" type="password" required minlength="6"></label>
             <label>Phone number<input name="phoneNumber" required></label>
-            <label>Level<select name="level" required><option value="">Choose level</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option></select></label>
+            <label>
+              Level
+              <select name="level" required>
+                <option value="">Choose level</option>
+                <option value="1">Level 1</option>
+                <option value="2">Level 2</option>
+                <option value="3">Level 3</option>
+                <option value="4">Level 4</option>
+              </select>
+            </label>
             <label>Department<input name="department" required></label>
             <button class="enroll-button" type="submit">Create student</button>
           </form>
@@ -53,7 +63,7 @@
             <label>Instructor ID<input name="id" required></label>
             <label>Full name<input name="name" required></label>
             <label>Email (must start with in.)<input name="email" type="email" placeholder="in.name@alexu.edu.eg" required></label>
-            <label>Temporary password<input name="password" type="password" required minlength="6"></label>
+            <label>Password<input name="password" type="password" required minlength="6"></label>
             <label>Phone number<input name="phoneNumber" required></label>
             <button class="enroll-button" type="submit">Create instructor</button>
           </form>
@@ -65,12 +75,20 @@
             <label>Course title<input name="title" required></label>
             <label>Course code<input name="code" required></label>
             <label>Credit hours<input name="credits" type="number" min="1" max="6" required></label>
-            <label>Instructor<select id="course-instructor" name="instructorId" required><option value="">Loading instructors...</option></select></label>
+            <label>
+              Instructor
+              <select id="course-instructor" name="instructorId" required>
+                <option value="">Loading instructors...</option>
+              </select>
+            </label>
             <label class="form-wide">Description<textarea name="description" rows="3"></textarea></label>
             <button class="enroll-button" type="submit">Create course</button>
           </form>
         </section>
       </div>
+
+      <br>
+      <br>
 
       <div id="record-tables" class="record-tables">
         <section class="management-panel">
@@ -144,6 +162,6 @@
         </section>
       </div>
     </main>
-    <footer class="dashboard-footer">Alexandria University · Administration Portal</footer>
+    <footer class="dashboard-footer"><div class="container">Alexandria University · Administration Portal</div></footer>
   </body>
 </html>
