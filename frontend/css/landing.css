@@ -109,9 +109,7 @@ nav .links {
   gap: 18px;
   min-height: 100svh;
   padding: 110px 0 18px;
-  background:
-    linear-gradient(to bottom, transparent 35%, #1c1c1c 100%),
-    url("/frontend/images/Alexandria-university-building.jpeg") center / cover no-repeat;
+  background: linear-gradient(#1c1c1c66, #1c1c1cbb), url("/images/Alexandria-university-building.jpeg") center / cover no-repeat;
   color: var(--white);
 }
 
