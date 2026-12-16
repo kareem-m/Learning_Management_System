@@ -92,6 +92,7 @@ nav {
   gap: 18px;
   min-height: 100vh;
   background: linear-gradient(#1c1c1c66, #1c1c1cbb), url("/images/Alexandria-university-building.jpg") center / cover no-repeat;
+  background-attachment: fixed;
   color: var(--white);
 
   .container {
