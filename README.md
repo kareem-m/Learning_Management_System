@@ -89,7 +89,7 @@ Learning_Management_System/
 Create a `.env` file inside the `backend` folder:
 
 ```env
-mongodb://127.0.0.1:27017/lms
+MONGO_URI=mongodb://127.0.0.1:27017/lms
 PORT=3000
 ```
 

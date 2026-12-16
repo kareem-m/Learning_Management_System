@@ -1,4 +1,3 @@
-
 const loginForm = document.getElementById("login-form");
 const loginNote = document.getElementById("login-note");
 
