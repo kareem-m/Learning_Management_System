@@ -25,7 +25,6 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 85px;
 }
 
 body {
@@ -33,7 +32,6 @@ body {
   background-color: var(--background);
   color: var(--text-color);
   font-family: Arial, sans-serif;
-  line-height: 1.6;
 }
 
 a {
@@ -52,22 +50,26 @@ button {
   cursor: pointer;
 }
 
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
 .container {
-  width: min(100% - 32px, 1280px);
-  margin-inline: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-left: auto;
+  margin-right: auto;
 }
-
-.narrow {
-  max-width: 760px;
+@media (min-width: 768px) {
+  .container {
+    width: 750px;
+  }
 }
-
-.section {
-  padding-block: clamp(40px, 7vw, 90px);
+@media (min-width: 992px) {
+  .container {
+    width: 970px;
+  }
+}
+@media (min-width: 1200px) {
+  .container {
+    width: 1170px;
+  }
 }
 
 .section h1,
@@ -86,25 +88,6 @@ button {
   text-decoration: none;
 }
 
-.button:hover {
-  text-decoration: underline;
-  background-color: #b18e50;
-  color: #18324b;
-}
-
 .text-link {
   color: var(--accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-h1,
-h2,
-h3,
-.logo {
-  font-family: Georgia, serif;
 }
