@@ -1,8 +1,38 @@
-const loginForm = document.querySelector("#login-form");
-const loginNote = document.querySelector("#login-note");
 
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  loginForm.reset();
-  loginNote.textContent = "Sign-in is unavailable while the student portal is under development.";
+const loginForm = document.getElementById("login-form");
+const loginNote = document.getElementById("login-note");
+
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  loginNote.textContent = "Signing in...";
+
+  try {
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Invalid email or password");
+    }
+
+    if (data.role === "student") {
+      window.location.href = "dashboard/student.html";
+    } else if (data.role === "instructor") {
+      window.location.href = "dashboard/instructor.html";
+    } else {
+      throw new Error("Invalid account role");
+    }
+  } catch (error) {
+    loginNote.textContent = error.message;
+  }
 });

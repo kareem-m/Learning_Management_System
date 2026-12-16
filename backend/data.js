@@ -1,112 +1,33 @@
-const courses = [
-  {
-    title: "Introduction to Programming",
-    code: "CS101",
-    category: "Computer Science",
-    instructor: "Dr. Ahmed Fathy",
-    credits: 3,
-    description: "First steps in programming with Python: variables, conditions, loops, functions and simple problem solving.",
-    image: "images/lecture-room.webp",
-  },
-  {
-    title: "Data Structures",
-    code: "CS201",
-    category: "Computer Science",
-    instructor: "Dr. Mona Saleh",
-    credits: 3,
-    description: "Arrays, linked lists, stacks, queues, trees and hash tables, and how to choose the right one for a problem.",
-    image: "images/library-study.webp",
-  },
-  {
-    title: "Web Programming",
-    code: "CS305",
-    category: "Computer Science",
-    instructor: "Dr. Karim Nabil",
-    credits: 3,
-    description: "Build websites with HTML, CSS and JavaScript, then add a back-end with Node.js, Express and MongoDB.",
-    image: "images/group-study.webp",
-  },
-  {
-    title: "Database Systems",
-    code: "CS310",
-    category: "Computer Science",
-    instructor: "Dr. Heba Mansour",
-    credits: 3,
-    description: "Relational design, SQL queries, normalization, transactions and an introduction to NoSQL databases.",
-    image: "images/campus-courtyard.webp",
-  },
-  {
-    title: "Introduction to Data Science",
-    code: "DS101",
-    category: "Data Science",
-    instructor: "Dr. Yasmine Adel",
-    credits: 3,
-    description: "Collecting, cleaning and exploring data with Python and pandas, and telling clear stories with charts.",
-    image: "images/students-on-campus.webp",
-  },
-  {
-    title: "Machine Learning",
-    code: "DS301",
-    category: "Data Science",
-    instructor: "Dr. Omar Hegazy",
-    credits: 3,
-    description: "Regression, classification, clustering and model evaluation, with hands-on projects in scikit-learn.",
-    image: "images/lecture-room.webp",
-  },
-  {
-    title: "Data Visualization",
-    code: "DS210",
-    category: "Data Science",
-    instructor: "Dr. Nour El-Din Samir",
-    credits: 2,
-    description: "Choosing the right chart, designing readable dashboards and presenting findings to non-technical audiences.",
-    image: "images/group-study.webp",
-  },
-  {
-    title: "Calculus I",
-    code: "MA101",
-    category: "Mathematics",
-    instructor: "Dr. Samia Farouk",
-    credits: 3,
-    description: "Limits, derivatives and integrals, with applications to rates of change, areas and optimization.",
-    image: "images/library-study.webp",
-  },
-  {
-    title: "Linear Algebra",
-    code: "MA201",
-    category: "Mathematics",
-    instructor: "Dr. Tarek Ibrahim",
-    credits: 3,
-    description: "Vectors, matrices, linear systems, eigenvalues and their use in data science and computer graphics.",
-    image: "images/campus-walkway.webp",
-  },
-  {
-    title: "Probability and Statistics",
-    code: "MA210",
-    category: "Mathematics",
-    instructor: "Dr. Rania Youssef",
-    credits: 3,
-    description: "Probability rules, random variables, distributions, estimation and hypothesis testing.",
-    image: "images/campus-courtyard.webp",
-  },
-  {
-    title: "Technical Writing",
-    code: "HU101",
-    category: "Humanities",
-    instructor: "Dr. Laila Hassan",
-    credits: 2,
-    description: "Writing clear reports, documentation and emails, and presenting technical work to an audience.",
-    image: "images/students-on-campus.webp",
-  },
-  {
-    title: "Ethics in Computing",
-    code: "HU210",
-    category: "Humanities",
-    instructor: "Dr. Mahmoud Kamel",
-    credits: 2,
-    description: "Privacy, intellectual property, bias in algorithms and the responsibilities of computing professionals.",
-    image: "images/campus-walkway.webp",
-  },
+const admins = [
+  { id: "ADM001", name: "Mona Ibrahim", email: "ad.mona@alexu.edu.eg", password: "123456", phoneNumber: "01010000001" },
+  { id: "ADM002", name: "Hany Fawzy", email: "ad.hany@alexu.edu.eg", password: "123456", phoneNumber: "01010000002" },
+  { id: "ADM003", name: "Salma Nabil", email: "ad.salma@alexu.edu.eg", password: "123456", phoneNumber: "01010000003" },
+  { id: "ADM004", name: "Tarek Samir", email: "ad.tarek@alexu.edu.eg", password: "123456", phoneNumber: "01010000004" },
+  { id: "ADM005", name: "Nour Adel", email: "ad.nour@alexu.edu.eg", password: "123456", phoneNumber: "01010000005" },
 ];
 
-module.exports = courses;
+const students = [
+  { id: "ST2024001", name: "Ahmed Mohamed", email: "st.2024001@alexu.edu.eg", password: "123456", phoneNumber: "01020000001", level: 1, department: "Data Science" },
+  { id: "ST2024002", name: "Yassen Ali", email: "st.2024002@alexu.edu.eg", password: "123456", phoneNumber: "01020000002", level: 2, department: "Intelligent Systems" },
+  { id: "ST2024003", name: "Omar Hassan", email: "st.2024003@alexu.edu.eg", password: "123456", phoneNumber: "01020000003", level: 3, department: "Data Science" },
+  { id: "ST2024004", name: "Mariam Adel", email: "st.2024004@alexu.edu.eg", password: "123456", phoneNumber: "01020000004", level: 4, department: "Cybersecurity" },
+  { id: "ST2024005", name: "Youssef Khaled", email: "st.2024005@alexu.edu.eg", password: "123456", phoneNumber: "01020000005", level: 2, department: "Intelligent Systems" },
+];
+
+const instructors = [
+  { id: "INS001", name: "Mohamed Ahmed", email: "in.mohamed@alexu.edu.eg", password: "123456", phoneNumber: "01030000001" },
+  { id: "INS002", name: "Ahmed Hassan", email: "in.ahmed@alexu.edu.eg", password: "123456", phoneNumber: "01030000002" },
+  { id: "INS003", name: "Alaa Mahmoud", email: "in.alaa@alexu.edu.eg", password: "123456", phoneNumber: "01030000003" },
+  { id: "INS004", name: "Mariam Mostafa", email: "in.mariam@alexu.edu.eg", password: "123456", phoneNumber: "01030000004" },
+  { id: "INS005", name: "Khaled Ali", email: "in.khaled@alexu.edu.eg", password: "123456", phoneNumber: "01030000005" },
+];
+
+const courses = [
+  { title: "Web Programming", code: "CS301", instructor: "Mohamed Ahmed", credits: 3, description: "HTML, CSS, JavaScript, Node.js and modern web development." },
+  { title: "Database Systems", code: "CS302", instructor: "Ahmed Hassan", credits: 3, description: "Database design, SQL, normalization and database management." },
+  { title: "Artificial Intelligence", code: "AI301", instructor: "Alaa Mahmoud", credits: 4, description: "AI concepts, machine learning and intelligent systems." },
+  { title: "Data Structures", code: "CS201", instructor: "Mariam Mostafa", credits: 3, description: "Arrays, linked lists, stacks, queues, trees and graphs." },
+  { title: "Cybersecurity Fundamentals", code: "CY201", instructor: "Khaled Ali", credits: 2, description: "Security concepts, threats and protection techniques." },
+];
+
+module.exports = { admins, students, instructors, courses };

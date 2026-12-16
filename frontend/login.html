@@ -19,22 +19,29 @@
       <section class="login-panel" aria-labelledby="login-heading">
         <p class="login-system">Learning Management System</p>
         <h1 id="login-heading">Sign in</h1>
-        <form id="login-form" aria-describedby="login-note">
-          <label for="role">Role</label>
-          <select id="role">
-            <option>Student</option>
-            <option>Instructor</option>
-          </select>
 
-          <label for="university-id">University ID</label>
-          <input id="university-id" type="text" autocomplete="username" required>
+        <form id="login-form">
+          <label for="email">University Email</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter your university email"
+            autocomplete="username"
+            required
+          >
 
           <label for="password">Password</label>
-          <input id="password" type="password" autocomplete="current-password" required>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
 
           <button class="button" type="submit">Sign in</button>
-          <p id="login-note" role="status">Preview only. Use sample details to try the form.</p>
         </form>
+
       </section>
     </main>
   </body>

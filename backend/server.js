@@ -8,6 +8,8 @@ const mongoose = require("mongoose");
 const Course = require("./models/Course");
 const Enrollment = require("./models/Enrollment");
 
+const authRoutes = require("./routes/auth");
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -71,6 +73,11 @@ app.use((error, req, res, next) => {
   console.error(error);
   res.status(500).json({ message: "Server error" });
 });
+
+
+
+app.use("/api/auth", authRoutes);
+
 
 const PORT = process.env.PORT || 3000;
 

@@ -13,16 +13,16 @@ const studentSchema = new mongoose.Schema(
       required: [true, "Student name is required"],
       trim: true,
     },
-    password: {
-      type: String,
-      required: [true, "Password is required"],
-    },
     email: {
       type: String,
       required: [true, "Email is required"],
       unique: true,
       lowercase: true,
       trim: true,
+    },
+    password: {
+      type: String,
+      required: [true, "Password is required"],
     },
     phoneNumber: {
       type: String,

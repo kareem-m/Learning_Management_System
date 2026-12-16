@@ -95,12 +95,6 @@
   outline-color: var(--gold);
 }
 
-#login-note {
-  margin: 4px 0 0;
-  color: #e0d5c0;
-  font-size: 0.875rem;
-}
-
 @media (max-width: 480px) {
   .login-header {
     padding-block: 16px;
