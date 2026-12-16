@@ -1,4 +1,3 @@
-
 nav {
   position: fixed;
   inset: 0 0 auto;
@@ -6,30 +5,27 @@ nav {
   background-color: transparent;
   color: var(--white);
   border-bottom: 1px solid #ffffff60;
-  transition:
-    background-color 520ms ease-in-out,
-    color 520ms ease-in-out,
-    border-color 520ms ease-in-out;
+  transition: all 0.5s;
 }
 
-.site-nav.scrolled {
+nav.scrolled {
   background-color: var(--background);
   color: var(--text-color);
   border-color: var(--border);
 }
 
-.site-nav .logo,
-.site-nav .links,
-.site-nav .mode-button,
-.site-nav .menu-button {
+nav .logo,
+nav .links,
+nav .mode-button,
+nav .menu-button {
   text-shadow: 0 1px 4px var(--black), 0 0 8px var(--black);
   transition: text-shadow 520ms ease-in-out;
 }
 
-.site-nav.scrolled .logo,
-.site-nav.scrolled .links,
-.site-nav.scrolled .mode-button,
-.site-nav.scrolled .menu-button {
+nav.scrolled .logo,
+nav.scrolled .links,
+nav.scrolled .mode-button,
+nav.scrolled .menu-button {
   text-shadow: none;
 }
 
@@ -61,7 +57,7 @@ nav .links {
   transition: min-height 520ms ease-in-out;
 }
 
-.site-nav.scrolled .nav-content {
+nav.scrolled .nav-content {
   min-height: 70px;
 }
 
@@ -180,12 +176,12 @@ nav .links {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-nav,
-  .site-nav .nav-content,
-  .site-nav .logo,
-  .site-nav .links,
-  .site-nav .mode-button,
-  .site-nav .menu-button {
+  nav,
+  nav .nav-content,
+  nav .logo,
+  nav .links,
+  nav .mode-button,
+  nav .menu-button {
     transition: none;
   }
 
@@ -855,7 +851,7 @@ html.dark .contact-callout .button {
     color: var(--white);
   }
 
-  .site-nav.scrolled .links {
+  nav.scrolled .links {
     background-color: var(--background);
     color: var(--text-color);
     border-color: var(--border);

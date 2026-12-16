@@ -40,7 +40,7 @@ if (menuButton && navigation) {
 }
 
 // Navbar Scroll
-const siteNav = document.querySelector(".site-nav");
+const siteNav = document.querySelector("nav");
 
 window.addEventListener("scroll", () => {
   siteNav?.classList.toggle("scrolled", window.scrollY > 24);
