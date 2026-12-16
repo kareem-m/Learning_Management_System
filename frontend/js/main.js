@@ -83,7 +83,7 @@ if (landingCourses) {
   fetch("/api/courses")
     .then((res) => res.json())
     .then((courses) => {
-      landingCourses.innerHTML = courses.slice(0, 3).map((course) => `
+      landingCourses.innerHTML = courses.slice(0, 6).map((course) => `
         <a href="course-details.html?id=${encodeURIComponent(course._id)}">
           <span class="resource-icon">
             <i class="fa-solid fa-book-open"></i>

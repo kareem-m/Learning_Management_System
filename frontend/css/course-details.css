@@ -1,3 +1,18 @@
+.course-details-page {
+  --muted: #6b6357;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+html.dark .course-details-page {
+  --muted: #c8bda9;
+}
+
+.course-details-page > .course-page {
+  flex: 1 0 auto;
+}
+
 .page-header {
   border-bottom: 1px solid var(--border);
   background-color: var(--background);
