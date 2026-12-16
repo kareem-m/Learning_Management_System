@@ -35,49 +35,31 @@ nav {
         font: 0.7rem Arial, sans-serif;
       }
     }
+
+    .menu-button {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      background: transparent;
+      color: inherit;
+    }
+
+    .links {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .nav-actions {
+      display: flex;
+      gap: 20px;
+
+      .mode-button {
+        font-size: 20px;
+      }
+    }
   }
 }
 
-
-
-.nav-content,
-.links,
-.nav-actions {
-  display: flex;
-  gap: 20px;
-}
-
-
-.logo,
-.links a {
-  text-decoration: none;
-}
-
-.links a:hover {
-  text-decoration: underline;
-}
-
-.nav-actions {
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.mode-button,
-.menu-button {
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: inherit;
-}
-
-.mode-button {
-  font-size: 1.4rem;
-}
-
-.menu-button {
-  display: none;
-}
 
 .landing {
   display: flex;
@@ -85,60 +67,50 @@ nav {
   justify-content: flex-end;
   align-items: center;
   gap: 18px;
-  min-height: 100svh;
-  padding: 110px 0 18px;
+  min-height: 100vh;
   background: linear-gradient(#1c1c1c66, #1c1c1cbb), url("/images/Alexandria-university-building.jpg") center / cover no-repeat;
-  color: var(--white);
-}
+  
+  .container {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(20px, 4vw, 58px);
+    
+    
+    .hero-intro h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      font-weight: 400;
+    }
 
-.hero-content {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(20px, 4vw, 58px);
-  text-shadow: 0 1px 5px var(--black);
-}
+    .hero-link {
+      h2 {
+        margin: 0 0 8px;
+        color: var(--gold);
+        font: 700 1rem Arial, sans-serif;
+      }
+      a {
+        position: relative;
+        display: inline-block;
+        margin-top: 6px;
+        border-bottom: 1px solid #ffffff60;
+        text-decoration: none;
+      }
+    }
+  }
 
-.hero-intro h1 {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 1.1;
-  font-weight: 400;
-}
+  .scroll-next {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: #ffffff;
 
-.hero-link h2 {
-  margin: 0 0 8px;
-  color: var(--gold);
-  font: 700 1rem Arial, sans-serif;
-}
-
-.hero-content p {
-  margin: 0;
-}
-
-.hero-link a {
-  position: relative;
-  display: inline-block;
-  margin-top: 6px;
-  border-bottom: 1px solid #ffffff60;
-  text-decoration: none;
-}
-
-.scroll-next {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  color: #ffffff;
-}
-
-.scroll-next:hover {
-  color: var(--gold);
-}
-
-.scroll-next:focus-visible {
-  outline: 2px solid #ffffff;
-  box-shadow: 0 0 0 2px #1c1c1c;
+    &:hover {
+      color: var(--gold);
+    }
+  }
 }
 
 .scroll-next span {
@@ -154,21 +126,6 @@ nav {
 @keyframes point-down {
   50% {
     transform: translateY(3px) rotate(45deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  nav,
-  nav .nav-content,
-  nav .logo,
-  nav .links,
-  nav .mode-button,
-  nav .menu-button {
-    transition: none;
-  }
-
-  .scroll-next span {
-    animation: none;
   }
 }
 
@@ -815,7 +772,7 @@ html.dark .contact-callout .button {
     margin-left: auto;
   }
 
-  .nav-content {
+  .contaienr {
     min-height: 90px;
     gap: 8px;
   }
