@@ -74,7 +74,7 @@ html.dark .course-details-page {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(24px, 5vw, 64px);
+  gap: 56px;
   padding: 32px 0 0;
   border-top: 1px solid var(--border);
 }
@@ -94,7 +94,7 @@ html.dark .course-details-page {
 .course-detail h1 {
   margin: 10px 0 18px;
   font-family: "Libre Caslon Display", "Times New Roman", serif;
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: 52px;
   line-height: 1.1;
   font-weight: 400;
 }
@@ -150,6 +150,11 @@ html.dark .course-details-page {
 @media (max-width: 760px) {
   .course-detail {
     grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .course-detail h1 {
+    font-size: 32px;
   }
 
   .course-detail img {

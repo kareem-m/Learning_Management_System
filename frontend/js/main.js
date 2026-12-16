@@ -1,7 +1,6 @@
 const page = document.documentElement;
 const modeButton = document.querySelector(".mode-button");
 
-// Dark Mode
 function updateModeIcon(darkMode) {
   if (!modeButton) return;
 
@@ -23,7 +22,6 @@ if (modeButton) {
   modeButton.addEventListener("click", toggleTheme);
 }
 
-// Navbar Scroll & Mobile Menu
 const siteNav = document.querySelector("nav");
 const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector("#navigation");
@@ -73,7 +71,6 @@ window.addEventListener("scroll", () => {
   siteNav?.classList.toggle("scrolled", window.scrollY > 24);
 });
 
-// About Tabs
 const aboutTabs = document.querySelectorAll(".about-tabs button");
 
 aboutTabs.forEach((tab) => {
@@ -88,7 +85,6 @@ aboutTabs.forEach((tab) => {
   });
 });
 
-// News Filter
 const newsTopics = document.querySelector("#news-topics");
 const newsGrid = document.querySelector(".news-grid");
 
@@ -103,7 +99,6 @@ if (newsTopics && newsGrid) {
   });
 }
 
-// Featured courses on landing (from API)
 const landingCourses = document.getElementById("landing-courses");
 
 if (landingCourses) {

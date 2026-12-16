@@ -75,8 +75,15 @@ button {
 .section h1,
 .section h2 {
   margin-top: 0;
-  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-size: 34px;
   line-height: 1.2;
+}
+
+@media (max-width: 680px) {
+  .section h1,
+  .section h2 {
+    font-size: 26px;
+  }
 }
 
 .button {
