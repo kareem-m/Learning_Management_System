@@ -25,10 +25,17 @@ loginForm.addEventListener("submit", async (e) => {
       throw new Error(data.message || "Invalid email or password");
     }
 
+    sessionStorage.setItem("lmsSession", JSON.stringify({
+      role: data.role,
+      user: data.user,
+    }));
+
     if (data.role === "student") {
       window.location.href = "dashboard/student.html";
     } else if (data.role === "instructor") {
       window.location.href = "dashboard/instructor.html";
+    } else if (data.role === "admin") {
+      window.location.href = "dashboard/admin.html";
     } else {
       throw new Error("Invalid account role");
     }

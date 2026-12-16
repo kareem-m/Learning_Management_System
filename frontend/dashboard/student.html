@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Alexandria University</title>
+    <link rel="stylesheet" href="../css/all.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard/student.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/dashboard/student.js" defer></script>
+  </head>
+  <body class="student-dashboard">
+    <nav>
+      <div class="container">
+        <a class="university-name" href="../index.html">Alexandria University</a>
+        <div class="nav-actions">
+          <button class="mode-button" type="button" title="Switch to dark mode">
+            <i class="fa-solid fa-moon mode-icon"></i>
+          </button>
+          <button id="logout-button" type="button">Sign out</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="welcome">
+      <div class="container">
+        <p>Student Portal</p>
+        <h1>Welcome, <span id="student-name">Student</span></h1>
+        <div class="student-info">
+          <span id="student-id">Student ID</span>
+          <span id="student-email">Email</span>
+        </div>
+      </div>
+    </section>
+
+      <div class="summary">
+        <div class="container">
+          <p>My courses: <span id="enrolled-count">-</span></p>
+          <p>Completed: <span id="completed-count">-</span></p>
+          <p>Available: <span id="available-count">-</span></p>
+        </div>
+      </div>
+
+      <section class="course-section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>My courses</h2>
+            <span id="my-courses-label">0 courses</span>
+          </div>
+          <div id="enrolled-courses" class="course-list">
+            <p class="loading-state">Loading your courses...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="course-section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Available courses</h2>
+            <span id="available-label">0 courses</span>
+          </div>
+          <div id="available-courses" class="course-list">
+            <p class="loading-state">Loading courses...</p>
+          </div>
+        </div>
+      </section>
+
+      <p id="dashboard-message" class="message"></p>
+
+    <footer class="dashboard-footer">Alexandria University · Student Portal</footer>
+  </body>
+</html>

@@ -19,6 +19,11 @@ const courseSchema = new mongoose.Schema(
       required: [true, "Instructor is required"],
       trim: true,
     },
+    instructorId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Instructor",
+      default: null,
+    },
     credits: {
       type: Number,
       required: [true, "Credit hours are required"],

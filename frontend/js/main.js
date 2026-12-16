@@ -1,22 +1,25 @@
 const page = document.documentElement;
 const modeButton = document.querySelector(".mode-button");
+const modeIcon = modeButton && modeButton.querySelector("i");
+
+function updateModeIcon(darkMode) {
+  if (!modeIcon) return;
+
+  modeIcon.classList.toggle("fa-moon", !darkMode);
+  modeIcon.classList.toggle("fa-sun", darkMode);
+  modeButton.title = darkMode ? "Switch to light mode" : "Switch to dark mode";
+}
 
 // keep the selected theme between pages
-page.classList.toggle("dark", localStorage.getItem("theme") === "dark");
+const savedDarkMode = localStorage.getItem("theme") === "dark";
+page.classList.toggle("dark", savedDarkMode);
+updateModeIcon(savedDarkMode);
 
 if (modeButton) {
-  function updateThemeLabel() {
-    const label = page.classList.contains("dark")
-      ? "Switch to light mode"
-      : "Switch to dark mode";
-    modeButton.setAttribute("aria-label", label);
-  }
-
-  updateThemeLabel();
   modeButton.addEventListener("click", () => {
     const darkMode = page.classList.toggle("dark");
     localStorage.setItem("theme", darkMode ? "dark" : "light");
-    updateThemeLabel();
+    updateModeIcon(darkMode);
   });
 }
 

@@ -96,14 +96,8 @@ nav .links {
   font-size: 1.4rem;
 }
 
-.menu-button,
-.sun,
-html.dark .moon {
+.menu-button {
   display: none;
-}
-
-html.dark .sun {
-  display: inline;
 }
 
 .landing {
@@ -209,8 +203,6 @@ html.dark .sun {
 }
 
 .about {
-  --font-display: "Libre Caslon Display", "Times New Roman", serif;
-  --font-condensed: "Antonio", Impact, sans-serif;
   width: min(100% - 32px, 1454px);
   padding-block: clamp(42px, 5vw, 68px);
   font-family: "Inter", Arial, sans-serif;

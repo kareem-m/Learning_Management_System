@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const enrolmentSchema = new mongoose.Schema({
+const enrollmentSchema = new mongoose.Schema({
   student: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Student",
@@ -24,9 +24,9 @@ const enrolmentSchema = new mongoose.Schema({
   },
 });
 
-enrolmentSchema.index(
+enrollmentSchema.index(
   { student: 1, course: 1 },
   { unique: true }
 );
 
-module.exports = mongoose.model("Enrolment", enrolmentSchema);
+module.exports = mongoose.model("Enrollment", enrollmentSchema);

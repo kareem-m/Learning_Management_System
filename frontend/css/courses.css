@@ -44,15 +44,6 @@
   font-size: 1.4rem;
 }
 
-.sun,
-html.dark .moon {
-  display: none;
-}
-
-html.dark .sun {
-  display: inline;
-}
-
 /* Intro */
 .courses-page {
   padding-block: 48px 72px;

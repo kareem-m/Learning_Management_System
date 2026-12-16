@@ -1,0 +1,205 @@
+.dashboard-content {
+  padding-block: 28px 60px;
+
+  > .welcome {
+    min-height: 190px;
+    margin-bottom: 24px;
+    padding: clamp(24px, 5vw, 48px);
+  }
+}
+
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.management-panel {
+  min-width: 0;
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+
+  h2 {
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+  }
+
+  .section-heading {
+    margin-bottom: 18px;
+  }
+}
+
+.management-grid .management-panel {
+  margin-top: 0;
+}
+
+.management-panel-wide {
+  grid-column: 1 / -1;
+}
+
+.management-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  label {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--background);
+    color: var(--text-color);
+    font: 400 1rem Arial, sans-serif;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  button {
+    justify-self: start;
+    align-self: end;
+  }
+}
+
+.management-form-course {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-wide {
+  grid-column: 1 / -1;
+}
+
+.instructor-course-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 6px;
+
+  h3,
+  p {
+    margin-block: 4px;
+  }
+
+  button {
+    margin-top: auto;
+  }
+}
+
+.roster-panel[hidden] {
+  display: none;
+}
+
+.roster-list {
+  display: grid;
+  gap: 12px;
+}
+
+.roster-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.5fr) auto minmax(120px, 0.6fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: var(--background);
+
+  label {
+    display: grid;
+    gap: 4px;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  input {
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-color);
+    font: inherit;
+  }
+}
+
+.roster-student {
+  display: grid;
+  overflow-wrap: anywhere;
+
+  span {
+    color: var(--muted-color);
+    font-size: 0.85rem;
+  }
+}
+
+.small-action {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--accent);
+    color: var(--white);
+  }
+}
+
+.remove-action {
+  border-color: var(--error-color);
+}
+
+@media (max-width: 920px) {
+  .roster-row {
+    grid-template-columns: minmax(160px, 1fr) auto auto;
+  }
+
+  .roster-row label {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .management-grid,
+  .management-form,
+  .management-form-course {
+    grid-template-columns: 1fr;
+  }
+
+  .management-panel-wide,
+  .form-wide {
+    grid-column: auto;
+  }
+
+  .roster-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .roster-student {
+    grid-column: 1 / -1;
+  }
+
+  .roster-row label {
+    grid-column: auto;
+  }
+
+  .roster-row .status-pill {
+    justify-self: start;
+  }
+}
